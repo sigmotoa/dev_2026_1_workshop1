@@ -15,7 +15,7 @@ class Conversion:
             celsius_a_fahrenheit(0) -> 32.0
             celsius_a_fahrenheit(100) -> 212.0
         """
-        pass
+        return (celsius * 9/5) + 32
     
     def fahrenheit_a_celsius(self, fahrenheit):
         """
@@ -33,7 +33,7 @@ class Conversion:
             fahrenheit_a_celsius(32) -> 0.0
             fahrenheit_a_celsius(212) -> 100.0
         """
-        pass
+        return (fahrenheit - 32) * 5/9
     
     def metros_a_pies(self, metros):
         """
@@ -50,8 +50,8 @@ class Conversion:
         Ejemplo:
             metros_a_pies(1) -> 3.28084
         """
-        pass
-    
+        return metros * 3.28084
+
     def pies_a_metros(self, pies):
         """
         Convierte distancia de pies a metros.
@@ -83,8 +83,11 @@ class Conversion:
             decimal_a_binario(10) -> "1010"
             decimal_a_binario(255) -> "11111111"
         """
-        pass
-    
+        decimal = int(decimal)
+        if decimal < 0:
+            raise ValueError("El número decimal debe ser positivo.")    
+        return bin(decimal)[2:]
+
     def binario_a_decimal(self, binario):
         """
         Convierte un número binario a decimal.
